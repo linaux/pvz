@@ -3,12 +3,32 @@ using UnityEngine;
 
 public class NewBehaviourScript : MonoBehaviour
 {
+    public GameObject other;
+    circontext t;
     // Start is called before the first frame update
     IEnumerator Start()
     {
+        other.SetActive(false);
+        t = other.GetComponent<circontext>();
         yield return new WaitForSeconds(0.5f);
-        transform.Translate(new Vector2(180.11f,0));
+        transform.Translate(new Vector2(100.11f,0));
         yield return new WaitForSeconds(0.5f);
+        transform.Translate(new Vector2(80f,0));
+        yield return new WaitForSeconds(0.3f);
+        other.SetActive(true);
+        t.ctext = "l give you a package of peashooters' seed and go to kill the zombies!";
+        Vector3 v = transform.localScale;
+        transform.localScale *= 1.2f;
+        yield return new WaitForSeconds(0.5f);
+        transform.localScale = v;
+        yield return new WaitForSeconds(3f);
+        t.ctext = "";
+        yield return new WaitForSeconds(0.01f);
+        other.SetActive(false);
+        yield return new WaitForSeconds(0.5f);
+        transform.Translate(new Vector2(-100.11f,0));
+        yield return new WaitForSeconds(0.5f);
+        transform.Translate(new Vector2(-80f,0));
     }
 
     // Update is called once per frame
