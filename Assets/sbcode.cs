@@ -1,9 +1,12 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class NewBehaviourScript : MonoBehaviour
 {
     public GameObject other;
+    public Image a1;
+    public Sprite  peashooter;
     circontext t;
     // Start is called before the first frame update
     IEnumerator Start()
@@ -19,6 +22,7 @@ public class NewBehaviourScript : MonoBehaviour
         t.ctext = "l give you a package of peashooters' seed and go to kill the zombies!";
         Vector3 v = transform.localScale;
         transform.localScale *= 1.2f;
+        a1.sprite = peashooter;
         yield return new WaitForSeconds(0.5f);
         transform.localScale = v;
         yield return new WaitForSeconds(3f);
