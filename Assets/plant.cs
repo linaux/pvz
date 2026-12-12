@@ -18,18 +18,19 @@ public class plant : MonoBehaviour
     {
         Pl = KeyCode.Alpha0 + order;
         image = GetComponent<Image>();
-        cost = int.Parse(image.sprite.name.Substring(image.sprite.name.Length-3));
     }
 
     // Update is called once per frame
     void Update()
     {
+
+        cost = int.Parse(image.sprite.name.Substring(image.sprite.name.Length-3));
         sunnum = int.Parse(sun.text);
         if (Input.GetKeyDown(Pl))
         {
             keyd = true;
         }
-        if (keyd && Input.GetMouseButtonDown(0) && sunnum >= cost)
+        if ((keyd && Input.GetMouseButtonDown(0)) && (sunnum >= cost))
         {
             Vector3 mouse = Input.mousePosition;
             mouse.z = 10f;
@@ -43,7 +44,7 @@ public class plant : MonoBehaviour
                 out Vector2 localPoint
             );
             rect.anchoredPosition = localPoint;
-            sunnum -= cost;
+            sunnum -= cost;     
             sun.text = sunnum.ToString();
         }
     }
