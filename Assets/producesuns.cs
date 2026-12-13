@@ -2,12 +2,14 @@ using System.Collections;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class producesuns : MonoBehaviour
 {
     public GameObject suns;
     public Sprite sprite;
     Image sunImage;
+    public TMP_Text shownsun;
 
     // Start is called before the first frame update
     void Start()
@@ -29,6 +31,8 @@ public class producesuns : MonoBehaviour
         sun.transform.SetParent(suns.transform, false);
         sunImage = sun.AddComponent<Image>();
         sunImage.sprite = sprite;
+        forEverySun foreverySun = sun.AddComponent<forEverySun>();
+        foreverySun.showsun = shownsun;
         RectTransform rt = sun.GetComponent<RectTransform>();
         random = new System.Random();
         RectTransform rectSIze = suns.GetComponent<RectTransform>();
