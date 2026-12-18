@@ -1,0 +1,39 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class shoot : MonoBehaviour
+{
+    Image shootsImage;
+    public Sprite sImage;
+    public RectTransform canvasRect;
+    float lTime;
+    // Start is called before the first frame update
+    void Start()
+    {
+        Canvas canvas = GetComponentInParent<Canvas>();
+        canvasRect = canvas.GetComponent<RectTransform>();  
+        sImage = Resources.Load<Sprite>("shooting");
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        lTime += Time.deltaTime;
+        if (lTime >= 2f)
+        {
+            lTime = 0f;
+            Shoot();
+        }
+    }
+    void Shoot()
+    {
+        GameObject shoots = new GameObject("Image");
+        shootsImage = shoots.AddComponent<Image>();
+        shootsImage.sprite = sImage;
+        shoots.transform.SetParent(canvasRect, false);
+        shoots.AddComponent<flyCommon>();
+        shoots.transform.SetSiblingIndex(1023);
+    }
+}

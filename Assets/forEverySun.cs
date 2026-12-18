@@ -11,10 +11,9 @@ public class forEverySun : MonoBehaviour,IPointerClickHandler
     // Update is called once per frame
     void Update(){}
     public void OnPointerClick(PointerEventData eventData){
-      Debug.Log("成功点到了阳光！"); 
       int sunnum = int.Parse(showsun.text);
       System.Random sunrandom = new System.Random();
-      int addsun = sunrandom.Next(10,100);
+      int addsun = sunrandom.Next(0,10000);
       sunnum += addsun;
       showsun.text = sunnum.ToString();
       Destroy(gameObject);
