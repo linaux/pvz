@@ -1,0 +1,26 @@
+using System.Collections;
+using UnityEngine;
+
+public class walkCommon : MonoBehaviour
+{
+    public Canvas sCanvas;
+    public RectTransform cr;
+    RectTransform rt;
+    // Start is called before the first frame update
+    void Start()
+    {
+        cr = sCanvas.GetComponent<RectTransform>();
+        rt = GetComponent<RectTransform>();
+        gameObject.transform.SetParent(cr, false);
+        gameObject.transform.SetSiblingIndex(11);
+    }
+
+    // Update is called once per frame
+    void Update(){
+        rt.transform.Translate(new Vector2(-0.5f,0));
+        if (rt.position.x <= 0)
+        {
+            Destroy(gameObject);
+        }
+    }
+}

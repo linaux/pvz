@@ -22,7 +22,7 @@ public class shoot : MonoBehaviour
     void Update()
     {
         lTime += Time.deltaTime;
-        if (lTime >= 2f)
+        if (lTime >= 1f)
         {
             lTime = 0f;
             Shoot();

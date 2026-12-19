@@ -24,7 +24,7 @@ public class flyCommon : MonoBehaviour
     {
         rt = GetComponent<RectTransform>();
         loc = RectTransformUtility.WorldToScreenPoint(null, rt.position);
-        transform.Translate(new Vector2(1.5f,0));
+        transform.Translate(new Vector2(2.5f,0));
         if (loc.x >= Screen.width)
         {
             Destroy(gameObject);
