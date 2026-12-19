@@ -26,7 +26,9 @@ public class NewBehaviourScript : MonoBehaviour
         a1.sprite = peashooter;
         yield return new WaitForSeconds(5f);
         t.ctext = "其实我是拖你时间的你气不气";
-        yield return new WaitForSeconds(0.3f);
+        yield return new WaitForSeconds(1f);
+        t.ctext = "按卡槽对应数字键后鼠标左键种植";
+        yield return new WaitForSeconds(1f);
         transform.localScale = v;
         yield return new WaitForSeconds(3f);
         t.ctext = "";

@@ -9,6 +9,7 @@ public class shoot : MonoBehaviour
     public Sprite sImage;
     public RectTransform canvasRect;
     float lTime;
+    public GameObject self;
     // Start is called before the first frame update
     void Start()
     {
@@ -33,7 +34,8 @@ public class shoot : MonoBehaviour
         shootsImage = shoots.AddComponent<Image>();
         shootsImage.sprite = sImage;
         shoots.transform.SetParent(canvasRect, false);
-        shoots.AddComponent<flyCommon>();
+        flyCommon fc = shoots.AddComponent<flyCommon>();
+        fc.owner = self;
         shoots.transform.SetSiblingIndex(1023);
     }
 }

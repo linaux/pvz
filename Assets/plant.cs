@@ -17,10 +17,13 @@ public class plant : MonoBehaviour
     public bool keyd = false;
     string usename;
     public Sprite iShooting;
+    public RectTransform cr;
     // Start is called before the first frame update
     IEnumerator Start()
     {
-        yield return new WaitForSeconds(1f);//等加载
+        Canvas canvas = GetComponentInParent<Canvas>();
+        cr = canvas.GetComponent<RectTransform>();     
+        yield return new WaitForSeconds(1f);
         Pl = KeyCode.Alpha0 + order;
         image = GetComponent<Image>();
         usename = image.sprite.name.Substring(0,image.sprite.name.Length-3); 
@@ -43,10 +46,10 @@ public class plant : MonoBehaviour
             GameObject pling = new GameObject("Image");
             plantImage = pling.AddComponent<Image>();
             plantImage.sprite = sprite;
-            pling.transform.SetParent(gameObject.transform.parent, false);
+            pling.transform.SetParent(cr, false);
             RectTransform rect = pling.GetComponent<RectTransform>();
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                gameObject.transform.parent.GetComponent<RectTransform>(),
+                cr.GetComponent<RectTransform>(),
                 Input.mousePosition,
                 null,
                 out Vector2 localPoint
@@ -55,8 +58,8 @@ public class plant : MonoBehaviour
             switch (usename)
             {
                 case "豌豆射手":
-                    pling.AddComponent<shoot>();
-                    //shoot.sImage = iShooting;
+                    shoot sh = pling.AddComponent<shoot>();
+                    sh.self = pling;
                     break;
                 default:
                     break;
