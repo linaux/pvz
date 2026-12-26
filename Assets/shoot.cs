@@ -22,7 +22,7 @@ public class shoot : MonoBehaviour
     void Update()
     {
         lTime += Time.deltaTime;
-        if (lTime >= 2f)
+        if (lTime >= 1f)
         {
             lTime = 0f;
             Shoot();
@@ -36,6 +36,7 @@ public class shoot : MonoBehaviour
         shoots.transform.SetParent(canvasRect, false);
         flyCommon fc = shoots.AddComponent<flyCommon>();
         fc.owner = self;
+        fc.damage = 1;
         shoots.transform.SetSiblingIndex(1023);
     }
 }

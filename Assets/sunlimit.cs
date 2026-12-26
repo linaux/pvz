@@ -14,9 +14,9 @@ public class sunlimit : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (int.Parse(sun.text) > 999999)
+        if (int.Parse(sun.text) > 99999)
         {
-            sun.text = "999999";
+            sun.text = "99999";
         }
 
     }
