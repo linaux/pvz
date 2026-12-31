@@ -55,6 +55,7 @@ public class plant : MonoBehaviour
                 out Vector2 localPoint
             );
             rect.anchoredPosition = localPoint;
+            Bite.plants.Add(pling);
             switch (usename)
             {
                 case "豌豆射手":

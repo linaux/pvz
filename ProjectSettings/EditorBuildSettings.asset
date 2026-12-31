@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/pvz.unity
     guid: 893d97e8612b8b345a918301a668a47a
+  - enabled: 1
+    path: Assets/shop.unity
+    guid: 66c8765f68c125343a11b00024ed2345
   m_configObjects: {}

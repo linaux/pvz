@@ -13,6 +13,7 @@ public class createZombie : MonoBehaviour
     public Canvas canvas;
     RectTransform rt;
     float randint;
+    public int health;
     public static List<RectTransform> zmList = new List<RectTransform>();
     // Start is called before the first frame update
     void Start()
@@ -39,7 +40,8 @@ public class createZombie : MonoBehaviour
         rt = cz.GetComponent<RectTransform>();
         rt.position = new Vector2(1350f,randint);
         walkCommon wc = cz.AddComponent<walkCommon>();
+        Bite bt = cz.AddComponent<Bite>();
         wc.sCanvas = canvas;
-        wc.health = 40;
+        wc.health = health;
     }
 }

@@ -998,6 +998,7 @@ MonoBehaviour:
   commonZombie: {fileID: 0}
   commonImage: {fileID: 0}
   canvas: {fileID: 1428577992}
+  health: 15
 --- !u!4 &624073214
 Transform:
   m_ObjectHideFlags: 0
