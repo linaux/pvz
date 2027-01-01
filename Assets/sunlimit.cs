@@ -5,6 +5,7 @@ using UnityEngine;
 public class sunlimit : MonoBehaviour
 {
     public TMP_Text sun;
+    public int lim;
     // Start is called before the first frame update
     void Start()
     {
@@ -14,9 +15,9 @@ public class sunlimit : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (int.Parse(sun.text) > 99999)
+        if (int.Parse(sun.text) > lim)
         {
-            sun.text = "99999";
+            sun.text = lim.ToString();
         }
 
     }

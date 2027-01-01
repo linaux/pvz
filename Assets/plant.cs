@@ -56,6 +56,7 @@ public class plant : MonoBehaviour
             );
             rect.anchoredPosition = localPoint;
             Bite.plants.Add(pling);
+            plantImage.raycastTarget = false;
             switch (usename)
             {
                 case "豌豆射手":

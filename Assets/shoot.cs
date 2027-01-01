@@ -38,5 +38,6 @@ public class shoot : MonoBehaviour
         fc.owner = self;
         fc.damage = 1;
         shoots.transform.SetSiblingIndex(1023);
+        shootsImage.raycastTarget = false;
     }
 }

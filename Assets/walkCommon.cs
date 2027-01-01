@@ -7,6 +7,7 @@ public class walkCommon : MonoBehaviour
     public Canvas sCanvas;
     public RectTransform cr;
     RectTransform rt;
+    public static bool arrive;
     public int health = 100;
     // Start is called before the first frame update
     void Start()
@@ -22,6 +23,7 @@ public class walkCommon : MonoBehaviour
         rt.transform.Translate(new Vector2(-0.5f,0));
         if (rt.position.x <= 0)
         {
+            arrive = true;
             Destroy(gameObject);
         }
         if (health <= 0){

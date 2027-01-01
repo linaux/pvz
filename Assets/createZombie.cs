@@ -43,5 +43,6 @@ public class createZombie : MonoBehaviour
         Bite bt = cz.AddComponent<Bite>();
         wc.sCanvas = canvas;
         wc.health = health;
+        commonImage.raycastTarget = false;
     }
 }
